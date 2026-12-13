@@ -4,6 +4,7 @@ import holidays
 # Países habilitados
 SUPPORTED_COUNTRIES_INFO = {
     "AR": {"name": "Argentina"},
+    "BR": {"name": "Brazil"},
     "CO": {"name": "Colombia"},
     "CR": {"name": "Costa Rica"}
 }
@@ -37,5 +38,5 @@ class CountryCalendar:
 
         return current
 
-def get_country_calendar(country_code: str) -> CountryCalendar:
-    return CountryCalendar(country_code)
+def get_country_calendar(country_code: str, subdiv: Optional[str] = None) -> CountryCalendar:
+    return CountryCalendar(country_code, subdiv=subdiv)
