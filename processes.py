@@ -2,6 +2,7 @@ from enum import Enum
 from dataclasses import dataclass
 from typing import List, Dict
 
+
 class ProcessType(Enum):
     MONTHLY = "Monthly Payroll"
     BIWEEKLY = "Biweekly Payroll"
@@ -9,15 +10,16 @@ class ProcessType(Enum):
     BONUS = "Bonus / Incentive"
     TERMINATION = "Termination / Settlement"
 
+
 @dataclass
 class ActivityRule:
     activity: str
-    offset_bh: int                # Días hábiles respecto a Pay Day
+    offset_bh: int
     default_time: str = "18:00"
-    owner: str = "ADP"            # Owner: Client o ADP
-    default_included: bool = True # Define si viene tildada por defecto en la UI
+    owner: str = "ADP"
+    default_included: bool = True
 
-# Matriz operativa con SLAs, Horarios y Responsables (Owners)
+
 PROCESS_RULES: Dict[ProcessType, List[ActivityRule]] = {
     ProcessType.MONTHLY: [
         ActivityRule("CUT_OFF", -7, "18:00", "Client"),
@@ -88,6 +90,4 @@ PROCESS_RULES: Dict[ProcessType, List[ActivityRule]] = {
         ActivityRule("PAY_DAY", 3, "09:00", "Client"),
     ],
 }
-        ActivityRule("PAY_DAY", 3, "09:00", "Client"),
-    ],
 }
