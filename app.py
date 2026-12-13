@@ -50,17 +50,16 @@ if selected_processes:
         st.info("Podés modificar los días de anticipación (Offset BH), horarios, responsables (Client / ADP) o desmarcar actividades que este cliente no utilice.")
         sla_tabs = st.tabs([p.name for p in selected_processes])
         
-        for idx, proc in enumerate(selected_processes):
-            with sla_tabs[idx]:
-                default_rules = PROCESS_RULES.get(proc, [])
-                df_rules = pd.DataFrame([
+        df_rules = pd.DataFrame([
                     {
-                        "Incluir": True,
+                        "Incluir": getattr(r, "default_included", True),
                         "Actividad": r.activity,
                         "Owner": getattr(r, "owner", "ADP"),
                         "Offset (BH)": r.offset_bh,
                         "Horario (SLA)": r.default_time
                     }
+                    for r in default_rules
+                ])
                     for r in default_rules
                 ])
 
