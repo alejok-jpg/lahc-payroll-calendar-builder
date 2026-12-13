@@ -12,9 +12,10 @@ class ProcessType(Enum):
 @dataclass
 class ActivityRule:
     activity: str
-    offset_bh: int          # Días hábiles respecto a Pay Day
+    offset_bh: int                # Días hábiles respecto a Pay Day
     default_time: str = "18:00"
-    owner: str = "ADP"     # Owner: Client o ADP
+    owner: str = "ADP"            # Owner: Client o ADP
+    default_included: bool = True # Define si viene tildada por defecto en la UI
 
 # Matriz operativa con SLAs, Horarios y Responsables (Owners)
 PROCESS_RULES: Dict[ProcessType, List[ActivityRule]] = {
@@ -24,6 +25,8 @@ PROCESS_RULES: Dict[ProcessType, List[ActivityRule]] = {
         ActivityRule("REPORTS", -5, "18:00", "ADP"),
         ActivityRule("RUN 2", -4, "18:00", "ADP"),
         ActivityRule("REPORTS R-2", -4, "18:00", "ADP"),
+        ActivityRule("RUN 3", -4, "18:00", "ADP", default_included=False),
+        ActivityRule("REPORTS R-3", -4, "18:00", "ADP", default_included=False),
         ActivityRule("REQUEST_SIGN_OFF", -3, "12:00", "Client"),
         ActivityRule("SEND_SIGN_OFF", -3, "15:00", "ADP"),
         ActivityRule("APPROVE_SIGN_OFF", -3, "18:00", "Client"),
@@ -41,6 +44,8 @@ PROCESS_RULES: Dict[ProcessType, List[ActivityRule]] = {
         ActivityRule("REPORTS", -3, "18:00", "ADP"),
         ActivityRule("RUN 2", -3, "18:00", "ADP"),
         ActivityRule("REPORTS R-2", -3, "18:00", "ADP"),
+        ActivityRule("RUN 3", -3, "18:00", "ADP", default_included=False),
+        ActivityRule("REPORTS R-3", -3, "18:00", "ADP", default_included=False),
         ActivityRule("REQUEST_SIGN_OFF", -2, "12:00", "Client"),
         ActivityRule("SEND_SIGN_OFF", -2, "15:00", "ADP"),
         ActivityRule("APPROVE_SIGN_OFF", -2, "18:00", "Client"),
@@ -80,6 +85,9 @@ PROCESS_RULES: Dict[ProcessType, List[ActivityRule]] = {
         ActivityRule("REQUEST_SIGN_OFF", 2, "12:00", "Client"),
         ActivityRule("APPROVE_SIGN_OFF", 2, "15:00", "Client"),
         ActivityRule("SEND_BANK_FILE", 2, "17:00", "ADP"),
+        ActivityRule("PAY_DAY", 3, "09:00", "Client"),
+    ],
+}
         ActivityRule("PAY_DAY", 3, "09:00", "Client"),
     ],
 }
