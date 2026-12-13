@@ -1,4 +1,5 @@
 from datetime import date, timedelta
+from typing import Optional
 import holidays
 
 # Países habilitados
@@ -6,17 +7,21 @@ SUPPORTED_COUNTRIES_INFO = {
     "AR": {"name": "Argentina"},
     "BR": {"name": "Brazil"},
     "CO": {"name": "Colombia"},
-    "CR": {"name": "Costa Rica"}
+    "CR": {"name": "Costa Rica"},
 }
 
+
 class CountryCalendar:
-    def __init__(self, country_code: str):
+    def __init__(self, country_code: str, subdiv: Optional[str] = None):
         self.country_code = country_code.upper()
         if self.country_code not in SUPPORTED_COUNTRIES_INFO:
             raise ValueError(f"País no soportado: {self.country_code}")
         try:
-            self.holidays = holidays.country_holidays(self.country_code)
-        except NotImplementedError:
+            if subdiv:
+                self.holidays = holidays.country_holidays(self.country_code, subdiv=subdiv)
+            else:
+                self.holidays = holidays.country_holidays(self.country_code)
+        except Exception:
             self.holidays = {}
 
     def is_business_day(self, d: date) -> bool:
@@ -37,6 +42,7 @@ class CountryCalendar:
                 remaining -= 1
 
         return current
+
 
 def get_country_calendar(country_code: str, subdiv: Optional[str] = None) -> CountryCalendar:
     return CountryCalendar(country_code, subdiv=subdiv)
