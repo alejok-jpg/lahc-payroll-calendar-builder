@@ -90,4 +90,3 @@ PROCESS_RULES: Dict[ProcessType, List[ActivityRule]] = {
         ActivityRule("PAY_DAY", 3, "09:00", "Client"),
     ],
 }
-}
